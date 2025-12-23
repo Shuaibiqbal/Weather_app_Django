@@ -101,3 +101,6 @@ def index(request):
         'error': error,
         'recent_searches': recent_searches
     })
+
+
+print("HI")
