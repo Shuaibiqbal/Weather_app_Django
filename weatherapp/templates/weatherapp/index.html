@@ -1,0 +1,41 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Weather App</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 2rem; text-align: center; }
+        input[type="text"] { padding: 0.5rem; width: 250px; border-radius: 5px; border: 1px solid #ccc; }
+        button { padding: 0.5rem 1rem; border: none; border-radius: 5px; background: #007BFF; color: white; cursor: pointer; }
+        .weather, .recent { margin-top: 1.5rem; }
+        .error { color: red; margin-top: 1rem; }
+        img { margin-top: 0.5rem; }
+        ul { list-style: none; padding: 0; }
+        li { margin: 0.5rem 0; }
+    </style>
+</head>
+<h1>
+    Weather App
+</h1>
+<form method="post">
+    {% csrf_token %}
+    <input type="text", name="city", placeholder="Enter city name">
+    <button type="submit">Get Weather</button>
+</form>
+{% if error %}
+<div class="error">{{ error }}</div>
+{% endif %}
+<h2>{{ weather.city }}</h2>
+<p>Temperature - {{ weather.temperature }}°C</p>
+<p>Humidity - {{ weather.humidity }}°C</p>
+<p>Pressure - {{ weather.pressure }}°C</p>
+<p>Description - {{ weather.description }}°C</p>
+
+<h3>Recent Searches</h3>
+
+<ul> {% for search in recent_searches %}
+    
+    <li> {{ search.city_name }} - {{ search.temperature }}°C - {{ search.description }}</li>
+    {% endfor %}
+</ul>
+        
+</html>
